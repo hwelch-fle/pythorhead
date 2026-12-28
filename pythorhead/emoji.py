@@ -1,7 +1,4 @@
-from typing import Any, List, Optional, Union
-
 from pythorhead.requestor import Request, Requestor
-from pythorhead.types import ListingType, LanguageType
 
 
 class Emoji:
@@ -18,14 +15,14 @@ class Emoji:
             dict: emoji view
         """
         return self._requestor.api(Request.GET, "/site")["custom_emojis"]
-    
+
     # FIXME: untested
     def edit(
-            self, 
-            emoji_id: int, 
-            category: str, 
+            self,
+            emoji_id: int,
+            category: str,
             image_url: str,
-            alt_text: str, 
+            alt_text: str,
             keywords: str,
         ) -> dict:
         """
@@ -49,15 +46,15 @@ class Emoji:
           "keywords": keywords,
         }
 
-        return self._requestor.api(Request.PUT, f"/custom_emoji", json=emoji_data)
-    
+        return self._requestor.api(Request.PUT, "/custom_emoji", json=emoji_data)
+
     # FIXME: untested
     def create(
-            self, 
-            emoji_id: int, 
-            category: str, 
+            self,
+            emoji_id: int,
+            category: str,
             image_url: str,
-            alt_text: str, 
+            alt_text: str,
             keywords: str,
         ) -> dict:
         """
@@ -81,12 +78,12 @@ class Emoji:
           "keywords": keywords,
         }
 
-        return self._requestor.api(Request.POST, f"/custom_emoji", json=emoji_data)
-    
+        return self._requestor.api(Request.POST, "/custom_emoji", json=emoji_data)
+
     # FIXME: untested
     def delete(
-            self, 
-            emoji_id: int, 
+            self,
+            emoji_id: int,
         ) -> bool:
         """
         Admin/Mod delete an existing custom emoji
@@ -101,4 +98,4 @@ class Emoji:
           "id": emoji_id,
         }
 
-        return self._requestor.api(Request.POST, f"/custom_emoji/delete", json=emoji_data) == 'OK'
+        return self._requestor.api(Request.POST, "/custom_emoji/delete", json=emoji_data) == 'OK'

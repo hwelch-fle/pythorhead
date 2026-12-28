@@ -1,15 +1,16 @@
 import builtins
-from typing import Any, List, Literal, Optional, Union
+import logging
+from typing import Any, Literal
 
 from pythorhead.requestor import Request, Requestor
 from pythorhead.types import CommentSortType, LanguageType, ListingType
-import logging
+
 
 class Comment:
     def __init__(self, _requestor: Requestor):
         self._requestor = _requestor
 
-    def list(  # noqa: A003
+    def list(
         self,
         community_id: int | None = None,
         community_name: str | None = None,
@@ -67,8 +68,8 @@ class Comment:
         if data := self._requestor.api(Request.GET, "/comment/list", params=list_comment):
             return data["comments"]
         return []
-    
-    def get(  # noqa: A003
+
+    def get(
         self,
         comment_id: int,
     ) -> dict:
@@ -299,12 +300,12 @@ class Comment:
             dict | None
             
         """
-        return self._requestor.api( 
+        return self._requestor.api(
             Request.PUT,
             "/comment/report/resolve",
             json={
                 "report_id": report_id,
-                "resolved": True
+                "resolved": True,
             })
 
     def save(self, comment_id: int, save: bool) -> dict | None:
@@ -410,6 +411,6 @@ class Comment:
         limit = 50 if limit > 50 else limit
         unread_only = 'true' if unread_only else 'false'
         params: dict[str, Any] = {key: value for key, value in locals().items() if value is not None and key != "self"}
-        return self._requestor.api(Request.GET, "/user/replies",  params=params)
+        return self._requestor.api(Request.GET, "/user/replies", params=params)
 
     __call__ = create

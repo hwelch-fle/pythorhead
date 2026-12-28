@@ -1,4 +1,4 @@
-from typing import Any, List, Optional, Union
+from typing import Any
 
 from pythorhead.requestor import Request, Requestor
 from pythorhead.types import ModlogActionType
@@ -17,7 +17,7 @@ class Modlog:
         other_person_id: int | None = None,
         page: int | None = None,
         post_id: int | None = None,
-        type_: ModlogActionType | None = None
+        type_: ModlogActionType | None = None,
     ) -> dict | None:
         """
 

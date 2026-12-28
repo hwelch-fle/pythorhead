@@ -1,7 +1,8 @@
-from os.path import basename
-from PIL import Image as PillowImage
-from pythorhead.requestor import Request, Requestor
 from io import BytesIO
+
+from PIL import Image as PillowImage
+
+from pythorhead.requestor import Request, Requestor
 
 
 class Image:
@@ -20,7 +21,7 @@ class Image:
             dict | None: pictrs upload data, if successful
         """
         data = None
-        if isinstance(image, str):            
+        if isinstance(image, str):
             with open(image, "rb") as image_bytes:
                 data = self._requestor.image(
                     Request.POST,
@@ -56,7 +57,7 @@ class Image:
                 del file["delete_token"]
 
             return data["files"]
-        
+
     def delete(self, image_delete_url: str):
         """
 

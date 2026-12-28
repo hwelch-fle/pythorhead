@@ -1,5 +1,6 @@
-from pythorhead.classes.admin import LemmyRegistrationApplication, LemmyLocalUser
+from pythorhead.classes.admin import LemmyLocalUser, LemmyRegistrationApplication
 from pythorhead.classes.user import LemmyUser
+
 
 def get_user(lemmy, **kwargs) -> LemmyUser | None:
     return_json = lemmy.user.get(**kwargs)
@@ -10,6 +11,7 @@ def get_user(lemmy, **kwargs) -> LemmyUser | None:
     data_dict['comments'] = return_json['comments']
     data_dict['posts'] = return_json['posts']
     return LemmyUser.from_dict(data_dict, lemmy)
+
 
 def get_applications(lemmy, **kwargs) -> list[LemmyRegistrationApplication]:
     return_json = lemmy.admin.list_applications(**kwargs)

@@ -1,25 +1,26 @@
 from __future__ import annotations
+
 import logging
 import time
-from typing import Any, Optional
+from typing import Any
 
+from pythorhead import class_methods
+from pythorhead.admin import Admin
 from pythorhead.comment import Comment
 from pythorhead.community import Community
+from pythorhead.emoji import Emoji
 from pythorhead.image import Image
 from pythorhead.mention import Mention
+from pythorhead.modlog import Modlog
 from pythorhead.post import Post
 from pythorhead.private_message import PrivateMessage
 from pythorhead.requestor import Request, Requestor
 from pythorhead.site import Site
-from pythorhead.types import FeatureType, ListingType, SortType, SearchType, SearchOption
+from pythorhead.types import ListingType, SearchOption, SearchType, SortType
 from pythorhead.user import User
-from pythorhead.admin import Admin
-from pythorhead.emoji import Emoji
-from pythorhead.modlog import Modlog
-from pythorhead.classes.user import LemmyUser
-from pythorhead import class_methods
 
 logger = logging.getLogger(__name__)
+
 
 class Lemmy:
     _known_communities = {}
@@ -39,7 +40,7 @@ class Lemmy:
     get_user = class_methods.get_user
     get_registration_applications = class_methods.get_applications
 
-    def __init__(self, api_base_url: str, raise_exceptions = False, request_timeout=3) -> None:
+    def __init__(self, api_base_url: str, raise_exceptions=False, request_timeout=3) -> None:
         self._requestor = Requestor(raise_exceptions, request_timeout)
         self._requestor.set_domain(api_base_url)
         self.post = Post(self._requestor)
@@ -65,7 +66,7 @@ class Lemmy:
     @property
     def instance_version(self):
         return self._requestor.get_instance_version()
-    
+
     def log_in(self, username_or_email: str, password: str, totp: str | None = None) -> bool:
         return self._requestor.log_in(username_or_email, password, totp)
 
@@ -80,7 +81,7 @@ class Lemmy:
         if request is None and search != SearchOption.No:
             search_result = self.search(
                 q=community_name,
-                type_=SearchType.Communities
+                type_=SearchType.Communities,
             )
             if search_result is None:
                 return None
@@ -91,7 +92,7 @@ class Lemmy:
                 time.sleep(5)
                 search_result = self.search(
                     q=community_name,
-                    type_=SearchType.Communities
+                    type_=SearchType.Communities,
                 )
                 if len(search_result['communities']) > 0:
                     request = self.community.get(name=community_name)
@@ -99,7 +100,7 @@ class Lemmy:
             community_id = request["community_view"]["community"]["id"]
             self._known_communities[community_name] = community_id
             return community_id
-    
+
     def search(
         self,
         q: str,
@@ -158,4 +159,3 @@ class Lemmy:
 
     def get_base_url(self):
         return self._requestor.domain
-    

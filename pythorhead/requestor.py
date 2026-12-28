@@ -1,6 +1,5 @@
 import logging
 from enum import Enum
-from typing import Optional
 
 import requests
 import semver
@@ -32,7 +31,7 @@ class Requestor:
     logged_in_username: str | None = None
     current_password: str | None = None
 
-    def __init__(self, raise_exceptions = False, request_timeout = 3):
+    def __init__(self, raise_exceptions=False, request_timeout=3):
         self._auth = Authentication()
         self.set_api_base_url = self._auth.set_api_base_url
         self.raise_exceptions = raise_exceptions
@@ -91,7 +90,7 @@ class Requestor:
             else:
                 headers["Authorization"] = f"Bearer {self._auth.token}"
         try:
-            r = REQUEST_MAP[method](f"{self._auth.api_url}{endpoint}", headers = headers, timeout=self.request_timeout , **kwargs)
+            r = REQUEST_MAP[method](f"{self._auth.api_url}{endpoint}", headers=headers, timeout=self.request_timeout, **kwargs)
         except Exception as err:
             if not self.raise_exceptions:
                 logger.error(f"Error encountered while {method} on endpoint {endpoint}: {err}")
@@ -120,7 +119,7 @@ class Requestor:
                 raise Exception(f"Error encountered while {method}: {r.text}")
         return r.json()
 
-    def image_del(self, method: Request, image_delete_url:str, **kwargs) -> dict | None:
+    def image_del(self, method: Request, image_delete_url: str, **kwargs) -> dict | None:
         logger.info(f"Deleting image {method}")
         cookies = {}
         if self._auth.token:

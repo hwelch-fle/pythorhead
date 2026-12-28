@@ -1,11 +1,14 @@
+from dataclasses import dataclass
 from datetime import datetime
+from enum import Enum
+
 from dateutil import parser
+from loguru import logger
+
 from pythorhead.classes.base import LemmyBaseClass
 from pythorhead.classes.user import LemmyUser
-from dataclasses import dataclass
-from pythorhead.types import SortType, ListingType, LanguageType
-from enum import Enum
-from loguru import logger
+from pythorhead.types import LanguageType, ListingType, SortType
+
 
 # TODO: Convert to StrEnum in python 3.11
 class ApplicationStatus(str, Enum):
@@ -43,14 +46,14 @@ class LemmyLocalUser(LemmyBaseClass):
     last_donation_notification: datetime | None = None
     email: str | None = None
     published: datetime | None = None
-    
+
     @classmethod
     def from_dict(cls, data_dict: dict, lemmy) -> 'LemmyRegistrationApplication':
         # Convert string to datetime for ban_expires if it exists
         for key in {'published'}:
             if key in data_dict and data_dict[key]:
                 data_dict[key] = parser.isoparse(data_dict[key])
-        for key in {'default_sort_type','default_listing_type'}:
+        for key in {'default_sort_type', 'default_listing_type'}:
             if key in data_dict and data_dict[key]:
               data_dict[key] = cls.__annotations__[key](data_dict[key])
         for key in {'interface_language'}:
@@ -60,9 +63,8 @@ class LemmyLocalUser(LemmyBaseClass):
                 data_dict[key] = lang_enum[lang_key] if lang_key in lang_enum.__members__ else LanguageType.EN
         new_class = cls(**data_dict)
         new_class._lemmy = lemmy
-        new_class._origin = data_dict        
+        new_class._origin = data_dict
         return new_class
-
 
 
 @dataclass
@@ -76,8 +78,7 @@ class LemmyRegistrationApplication(LemmyBaseClass):
     admin_id: int | None = None
     deny_reason: str | None = None
     admin: LemmyUser | None = None
-    
-    
+
     @classmethod
     def from_dict(cls, data_dict: dict, lemmy) -> 'LemmyRegistrationApplication':
         # Convert string to datetime for ban_expires if it exists
@@ -86,7 +87,7 @@ class LemmyRegistrationApplication(LemmyBaseClass):
                 data_dict[key] = parser.isoparse(data_dict[key])
         new_class = cls(**data_dict)
         new_class._lemmy = lemmy
-        new_class._origin = data_dict        
+        new_class._origin = data_dict
         return new_class
 
     def get_application_status(self) -> str:
@@ -100,7 +101,7 @@ class LemmyRegistrationApplication(LemmyBaseClass):
         """Accept the registration application."""
         self._lemmy.admin.process_application(
             application_id=self.local_user_id,
-            approve=True
+            approve=True,
         )
 
     def reject(self, deny_reason=None) -> None:

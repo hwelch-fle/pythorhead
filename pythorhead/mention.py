@@ -1,4 +1,5 @@
-from typing import Any, Optional
+from typing import Any
+
 from pythorhead.requestor import Request, Requestor
 from pythorhead.types import SortType
 
@@ -17,7 +18,7 @@ class Mention:
         """
         List all user mentions
 
-        Args: 
+        Args:
             unread_only (bool).
             sort? (SortType)
             page? (int).
@@ -27,7 +28,7 @@ class Mention:
             dict? mentions response
         """
         unread_only = 'true' if unread_only else 'false'
-    
+
         params: dict[str, Any] = {key: value for key, value in locals(
         ).items() if value is not None and key != "self"}
         return self._requestor.api(Request.GET, "/user/mention", params=params)

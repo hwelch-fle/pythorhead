@@ -1,7 +1,7 @@
-from typing import Any, List, Literal, Optional, Union
+from typing import Any, Literal
 
 from pythorhead.requestor import Request, Requestor
-from pythorhead.types import FeatureType, LanguageType, ListingType, SortType
+from pythorhead.types import FeatureType, ListingType, SortType
 
 
 class Post:

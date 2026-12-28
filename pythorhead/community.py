@@ -1,4 +1,4 @@
-from typing import Any, List, Optional, Union
+from typing import Any
 
 from datetime import datetime
 from pythorhead.requestor import Request, Requestor

@@ -1,7 +1,9 @@
-from typing import Any
 from datetime import datetime
+from typing import Any
+
 from pythorhead.requestor import Request, Requestor
-from pythorhead.types import SortType, ListingType, LanguageType
+from pythorhead.types import LanguageType, ListingType, SortType
+
 
 class User:
     def __init__(self, _requestor: Requestor):
@@ -16,7 +18,7 @@ class User:
         limit: int | None = None,
         community_id: int | None = None,
         saved_only: bool | None = None,
-        return_user_object = False,
+        return_user_object: bool = False,
     ) -> dict | None:
         """
         Get user details with various filters.
@@ -33,15 +35,20 @@ class User:
         Returns:
             dict: user view
         """
-        params: dict[str, Any] = {key: value for key, value in locals().items() if value is not None and value is not True and key != "self"}
+        params: dict[str, Any] = {
+            key: value for key, value in locals().items()
+            if value is not None
+            and value is not True
+            and key != "self"
+        }
         if saved_only:
             params['saved_only'] = 'true'
         return self._requestor.api(Request.GET, "/user", params=params)
 
     def purge(
-            self, 
+            self,
             id: int,  # FIXME: why is this different? It should be person_id
-            reason: str | None = None
+            reason: str | None = None,
         ) -> dict | None:
         """
         Admin purge / delete a person from the database
@@ -60,25 +67,25 @@ class User:
             user_purge["reason"] = reason
 
         return self._requestor.api(Request.POST, "/admin/purge/person", json=user_purge)
-    
+
     def ban(
-            self, 
-            ban: bool = True, 
-            expires: datetime | int | None = None, 
+            self,
+            ban: bool = True,
+            expires: datetime | int | None = None,
             person_id: int = None,
-            reason: str | None = None, 
-            remove_data: bool | None = None
+            reason: str | None = None,
+            remove_data: bool | None = None,
         ) -> dict | None:
         """
         Admin/Mod ban person from instance
 
         Args:
             ban (bool): Defaults to True. False Unbans the user
-            expires (datetime | int | None): Unix time of ban expiration as an integer or a datetime object. Defaults to None for permanent ban.
+            expires (datetime | int | None): Unix time of ban expiration as an integer or a datetime object.
+                Defaults to None for permanent ban.
             person_id (int): Defaults to None
             reason (str | None): Defaults to None
-            remove_data (bool | None): Defaults to None 
-        
+            remove_data (bool | None): Defaults to None
         """
         user_ban: dict[str, Any] = {"ban": ban, "person_id": person_id}
 
@@ -93,7 +100,7 @@ class User:
             user_ban["remove_data"] = remove_data
 
         return self._requestor.api(Request.POST, "/user/ban", json=user_ban)
-    
+
     def save_user_settings(
         self,
         show_nsfw: bool | None = None,

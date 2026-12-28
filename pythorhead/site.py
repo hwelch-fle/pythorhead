@@ -1,7 +1,7 @@
 from typing import Any, List, Optional, Union
 
 from pythorhead.requestor import Request, Requestor
-from pythorhead.types import ListingType, LanguageType
+from pythorhead.types import LanguageType, ListingType
 
 
 class Site:
@@ -57,10 +57,10 @@ class Site:
         federation_worker_count: int | None = None,
         captcha_enabled: bool | None = None,
         captcha_difficulty: str | None = None,
-        allowed_instances: List | None = None,
-        blocked_instances: List | None = None,
-        taglines: List | None = None,
-        registration_mode=None,
+        allowed_instances: list[str] | None = None,
+        blocked_instances: list[str] | None = None,
+        taglines: list[str] | None = None,
+        registration_mode: str | None = None,
         reports_email_admins: bool | None = None,
     ) -> dict | None:
         """

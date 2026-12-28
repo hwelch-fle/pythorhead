@@ -1,4 +1,4 @@
-from typing import Any, Optional
+from typing import Any
 
 from pythorhead.requestor import Request, Requestor
 
@@ -25,12 +25,12 @@ class PrivateMessage:
         return self._requestor.api(Request.POST, "/private_message", json=params)
 
     __call__ = create
-    
+
     def list(
         self,
         unread_only: bool,
         page: int,
-        limit: int = 20
+        limit: int = 20,
     ) -> dict | None:
         """
         List private messages
@@ -46,10 +46,10 @@ class PrivateMessage:
         limit = 50 if limit > 50 else limit
         unread_only = 'true' if unread_only else 'false'
         params: dict[str, Any] = {key: value for key, value in locals().items() if value is not None and key != "self"}
-        return self._requestor.api(Request.GET, "/private_message/list",  params=params)
+        return self._requestor.api(Request.GET, "/private_message/list", params=params)
 
     def mark_as_read(self, private_message_id: int, read: bool) -> dict | None:
-    
+
             """
             Mark a Private Message as read
 

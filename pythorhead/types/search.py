@@ -7,6 +7,7 @@ class SearchOption(str, Enum):
     #  A retry search means wait a bit for the instance to get the federated results and retry the search
     Retry = "Retry"
 
+
 class SearchType(str, Enum):
     All = "All"
     Comments = "Comments"

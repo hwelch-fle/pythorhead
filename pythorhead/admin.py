@@ -1,5 +1,7 @@
-from typing import Any, List, Literal, Optional
+from typing import Any
+
 from pythorhead.requestor import Request, Requestor
+
 
 class Admin:
     def __init__(self, _requestor: Requestor):
@@ -23,12 +25,12 @@ class Admin:
         """
         params: dict[str, Any] = {key: value for key, value in locals().items() if value is not None and key != "self"}
         return self._requestor.api(Request.GET, "/admin/registration_application/list", params=params)
-    
+
     def process_application(
         self,
         application_id: int,
         approve: bool | None = True,
-        deny_reason: str | None = None
+        deny_reason: str | None = None,
     ) -> dict | None:
         """
         Accept or deny a specific user application. Note user must be admin.
@@ -52,5 +54,5 @@ class Admin:
         return self._requestor.api(
             Request.PUT,
             "/admin/registration_application/approve",
-            json=process_application
+            json=process_application,
         )
