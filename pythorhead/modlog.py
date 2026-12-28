@@ -10,15 +10,15 @@ class Modlog:
 
     def get(
         self,
-        comment_id: Optional[int] = None,
-        community_id: Optional[int] = None,
-        limit: Optional[int] = None,
-        mod_person_id: Optional[int] = None,
-        other_person_id: Optional[int] = None,
-        page: Optional[int] = None,
-        post_id: Optional[int] = None,
-        type_: Optional[ModlogActionType] = None
-    ) -> Optional[dict]:
+        comment_id: int | None = None,
+        community_id: int | None = None,
+        limit: int | None = None,
+        mod_person_id: int | None = None,
+        other_person_id: int | None = None,
+        page: int | None = None,
+        post_id: int | None = None,
+        type_: ModlogActionType | None = None
+    ) -> dict | None:
         """
 
         Get Modlog
@@ -33,7 +33,7 @@ class Modlog:
             post_id (int, optional): Defaults to None.
             type_ (ModlogActionType, optional): Defaults to None.
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
 
         params: dict[str, Any] = {

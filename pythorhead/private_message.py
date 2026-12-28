@@ -11,7 +11,7 @@ class PrivateMessage:
         self,
         content: str,
         recipient_id: str,
-    ) -> Optional[dict]:
+    ) -> dict | None:
         """
         Send a private message
 
@@ -31,7 +31,7 @@ class PrivateMessage:
         unread_only: bool,
         page: int,
         limit: int = 20
-    ) -> Optional[dict]:
+    ) -> dict | None:
         """
         List private messages
         
@@ -48,7 +48,7 @@ class PrivateMessage:
         params: dict[str, Any] = {key: value for key, value in locals().items() if value is not None and key != "self"}
         return self._requestor.api(Request.GET, "/private_message/list",  params=params)
 
-    def mark_as_read(self, private_message_id: int, read: bool) -> Optional[dict]:
+    def mark_as_read(self, private_message_id: int, read: bool) -> dict | None:
     
             """
             Mark a Private Message as read
@@ -58,7 +58,7 @@ class PrivateMessage:
                 read (bool)
 
             Returns:
-                Optional[dict]: private message data if successful
+                dict | None: private message data if successful
             """
 
             mark_as_read_private_message = {

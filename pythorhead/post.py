@@ -11,8 +11,8 @@ class Post:
     def get(
         self,
         post_id: int,
-        comment_id: Optional[int] = None,
-    ) -> Optional[dict]:
+        comment_id: int | None = None,
+    ) -> dict | None:
         """
         Get a post.
 
@@ -34,14 +34,14 @@ class Post:
 
     def list(  # noqa: A003
         self,
-        community_id: Optional[int] = None,
-        community_name: Optional[str] = None,
-        limit: Optional[int] = None,
-        page: Optional[int] = None,
-        saved_only: Optional[bool] = None,
-        sort: Optional[SortType] = None,
-        type_: Optional[ListingType] = None,
-    ) -> List[dict]:
+        community_id: int | None = None,
+        community_name: str | None = None,
+        limit: int | None = None,
+        page: int | None = None,
+        saved_only: bool | None = None,
+        sort: SortType | None = None,
+        type_: ListingType | None = None,
+    ) -> list[dict]:
         """
 
         Get posts, with various filters.
@@ -82,13 +82,13 @@ class Post:
         self,
         community_id: int,
         name: str,
-        url: Optional[str] = None,
-        body: Optional[str] = None,
-        alt_text: Optional[str] = None,
-        nsfw: Optional[bool] = None,
-        honeypot: Optional[str] = None,
-        language_id: Union[int, LanguageType, None] = None,
-    ) -> Optional[dict]:
+        url: str | None = None,
+        body: str | None = None,
+        alt_text: str | None = None,
+        nsfw: bool | None = None,
+        honeypot: str | None = None,
+        language_id: int, LanguageType | None = None,
+    ) -> dict | None:
         """
         Create a post
 
@@ -100,10 +100,10 @@ class Post:
             alt_text (ste, optional): Defaults to None. Lemmy 0.19.4+
             nsfw (bool, optional): Defaults to None.
             honeypot (str, optional): Defaults to None.
-            language_id (Union[int, LanguageType], optional): Defaults to None.
+            language_id (int | LanguageType, optional): Defaults to None.
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
         new_post = {
             "community_id": community_id,
@@ -128,7 +128,7 @@ class Post:
 
         return self._requestor.api(Request.POST, "/post", json=new_post)
 
-    def delete(self, post_id: int, deleted: bool) -> Optional[dict]:
+    def delete(self, post_id: int, deleted: bool) -> dict | None:
         """
         Deletes / Restore a post
 
@@ -137,7 +137,7 @@ class Post:
             deleted (bool)
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
         delete_post = {
             "post_id": post_id,
@@ -145,7 +145,7 @@ class Post:
         }
         return self._requestor.api(Request.POST, "/post/delete", json=delete_post)
 
-    def remove(self, post_id: int, removed: bool, reason: Optional[str] = None) -> Optional[dict]:
+    def remove(self, post_id: int, removed: bool, reason: str] = None) -> dict | None:
         """
 
         Moderator remove / restore a post.
@@ -156,7 +156,7 @@ class Post:
             reason (str, optional): Defaults to None.
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
         remove_post = {
             "post_id": post_id,
@@ -170,13 +170,13 @@ class Post:
     def edit(
         self,
         post_id: int,
-        name: Optional[str] = None,
-        url: Optional[str] = None,
-        body: Optional[str] = None,
-        alt_text: Optional[str] = None,
-        nsfw: Optional[bool] = None,
-        language_id: Union[int, LanguageType, None] = None,
-    ) -> Optional[dict]:
+        name: str | None = None,
+        url: str | None = None,
+        body: str | None = None,
+        alt_text: str | None = None,
+        nsfw: bool | None = None,
+        language_id: int, LanguageType | None = None,
+    ) -> dict | None:
         """
 
         Edit a post
@@ -188,10 +188,10 @@ class Post:
             body (str, optional): Defaults to None.
             alt_text (str, optional): Defaults to None. Lemmy 0.19.4+
             nsfw (bool, optional): Defaults to None.
-            language_id (Union[int, LanguageType], optional): Defaults to None.
+            language_id (int | LanguageType, optional): Defaults to None.
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
         edit_post: dict[str, Any] = {
             "post_id": post_id,
@@ -214,7 +214,7 @@ class Post:
 
         return self._requestor.api(Request.PUT, "/post", json=edit_post)
 
-    def like(self, post_id: int, score: Literal[-1, 0, 1]) -> Optional[dict]:
+    def like(self, post_id: int, score: Literal[-1, 0, 1]) -> dict | None:
         """
         Like / Dislike a post
 
@@ -223,7 +223,7 @@ class Post:
             score (int)
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
         like_post = {
             "post_id": post_id,
@@ -231,7 +231,7 @@ class Post:
         }
         return self._requestor.api(Request.POST, "/post/like", json=like_post)
 
-    def save(self, post_id: int, saved: bool) -> Optional[dict]:
+    def save(self, post_id: int, saved: bool) -> dict | None:
         """
 
         Add / Remove a post to saved posts
@@ -241,7 +241,7 @@ class Post:
             saved (bool)
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
         save_post = {
             "post_id": post_id,
@@ -249,7 +249,7 @@ class Post:
         }
         return self._requestor.api(Request.PUT, "/post/save", json=save_post)
 
-    def report(self, post_id: int, reason: str) -> Optional[dict]:
+    def report(self, post_id: int, reason: str) -> dict | None:
         """
 
         Report a post
@@ -259,7 +259,7 @@ class Post:
             reason (str)
 
         Returns:
-            Optional[dict]: post report data if successful
+            dict | None: post report data if successful
         """
         report_post = {
             "post_id": post_id,
@@ -267,7 +267,7 @@ class Post:
         }
         return self._requestor.api(Request.POST, "/post/report", json=report_post)
 
-    def feature(self, post_id: int, feature: bool, feature_type: FeatureType) -> Optional[dict]:
+    def feature(self, post_id: int, feature: bool, feature_type: FeatureType) -> dict | None:
         """
 
         Add / Remove Feature from a post
@@ -278,7 +278,7 @@ class Post:
             feature_type (FeatureType)
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
 
         feature_post = {
@@ -288,7 +288,7 @@ class Post:
         }
         return self._requestor.api(Request.POST, "/post/feature", json=feature_post)
 
-    def lock(self, post_id: int, locked: bool) -> Optional[dict]:
+    def lock(self, post_id: int, locked: bool) -> dict | None:
         """
 
         A moderator can lock a post ( IE disable new comments )
@@ -298,7 +298,7 @@ class Post:
             locked (bool)
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
 
         lock_post = {
@@ -307,7 +307,7 @@ class Post:
         }
         return self._requestor.api(Request.POST, "/post/lock", json=lock_post)
 
-    def hide(self, post_id: int, hide: bool) -> Optional[dict]:
+    def hide(self, post_id: int, hide: bool) -> dict | None:
         """
 
         Hide a post
@@ -317,7 +317,7 @@ class Post:
             hide (bool)
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
         hide_post = {
             "post_ids": [post_id],
@@ -325,7 +325,7 @@ class Post:
         }
         return self._requestor.api(Request.POST, "/post/hide", json=hide_post)
 
-    def mark_as_read(self, post_id: int, read: bool) -> Optional[dict]:
+    def mark_as_read(self, post_id: int, read: bool) -> dict | None:
         """
 
         Mark a post as read
@@ -335,7 +335,7 @@ class Post:
             read (bool)
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
         # < 0.19.4 allows a single post only
         if self._requestor.get_instance_version().compare("0.19.4") < 0:
@@ -350,7 +350,7 @@ class Post:
             }
         return self._requestor.api(Request.POST, "/post/mark_as_read", json=mark_as_read_post)
 
-    def mark_multiple_as_read(self, post_ids: list, read: bool) -> Optional[dict]:
+    def mark_multiple_as_read(self, post_ids: list, read: bool) -> dict | None:
         """
 
         Mark many posts as read
@@ -360,7 +360,7 @@ class Post:
             read (bool)
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
         mark_as_read_posts = {
             "post_ids": post_ids,
@@ -368,7 +368,7 @@ class Post:
         }
         return self._requestor.api(Request.POST, "/post/mark_as_read", json=mark_as_read_posts)
 
-    def site_metadata(self, url: str) -> Optional[dict]:
+    def site_metadata(self, url: str) -> dict | None:
         """
 
         Fetch metadata for any given site.
@@ -377,7 +377,7 @@ class Post:
             url (str)
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
 
         site_metadata_post = {
@@ -387,24 +387,24 @@ class Post:
 
     def report_list(
             self,
-            community_id: Optional[int] = None,
-            limit: Optional[int] = None,
-            page: Optional[int] = None,
-            unresolved_only: Optional[bool] = None,
-    ) -> List[dict]:
+            community_id: int | None = None,
+            limit: int | None = None,
+            page: int | None = None,
+            unresolved_only: bool | None = None,
+    ) -> list[dict]:
         """
         Returns a list of reported posts
 
         https://github.com/LemmyNet/lemmy/blob/main/crates/api/src/post_report/list.rs#L14
 
         Args:
-            community_id: Optional[int], defaults to None
-            unresolved_only: Optional[bool], defaults to None
-            limit: Optional[int], defaults to None
-            page: Optional[int], defaults to None
+            community_id: int | None, defaults to None
+            unresolved_only: bool | None, defaults to None
+            limit: int | None, defaults to None
+            page: int | None, defaults to None
         
         Returns:
-          List[dict]
+          list[dict]
         """
 
         list_reports = {}
@@ -421,7 +421,7 @@ class Post:
             return data["post_reports"]
         return []
 
-    def resolve_report(self, report_id: int) -> Optional[dict]:
+    def resolve_report(self, report_id: int) -> dict | None:
         """
         Resolve a post report
 
@@ -430,7 +430,7 @@ class Post:
         Args:
             report_id: int
         Returns:
-            Optional[dict]
+            dict | None
         """
         return self._requestor.api(
             Request.PUT,
@@ -440,16 +440,16 @@ class Post:
                 "resolved": True
             })
 
-    def purge(self, id: int, reason: Optional[str]) -> Optional[dict]:
+    def purge(self, id: int, reason: str]) -> dict | None:
         """
         Admin purge / delete a post from the database
 
         Args:
             id (int)
-            reason (Optional[str]): Defaults to None
+            reason (str | None): Defaults to None
 
         Returns:
-            Optional[dict]: purge result if successful
+            dict | None: purge result if successful
         """
         purge_post: dict[str, Any] = {
             "post_id": id,
@@ -462,7 +462,7 @@ class Post:
     __call__ = create
 
 
-    def list_votes(self, post_id: int, page: int = 1, limit: int = 50) -> Optional[dict]:
+    def list_votes(self, post_id: int, page: int = 1, limit: int = 50) -> dict | None:
         """
 
         List the likes of a post
@@ -473,7 +473,7 @@ class Post:
             limit (int)
 
         Returns:
-            Optional[dict]: list of likes if successful
+            dict | None: list of likes if successful
         """
         list_votes_params = {
             "post_id": post_id,

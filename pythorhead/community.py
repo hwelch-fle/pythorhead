@@ -13,13 +13,13 @@ class Community:
         self,
         name: str,
         title: str,
-        description: Optional[str] = None,
-        icon: Optional[str] = None,
-        banner: Optional[str] = None,
-        nsfw: Optional[bool] = None,
-        posting_restricted_to_mods: Optional[bool] = None,
-        discussion_languages: Optional[List[Union[int, LanguageType]]] = None,
-    ) -> Optional[dict]:
+        description: str | None = None,
+        icon: str | None = None,
+        banner: str | None = None,
+        nsfw: bool | None = None,
+        posting_restricted_to_mods: bool | None = None,
+        discussion_languages: list[int | LanguageType] | None = None,
+    ) -> dict | None:
         """
         Create a community
 
@@ -30,10 +30,10 @@ class Community:
             icon (str, optional): Defaults to None
             nsfw (bool, optional): Defaults to None
             posting_restricted_to_mods (bool, optional): Defaults to None
-            discussion_languages: (List[Union[int, LanguageType]], optional): Defaults to None
+            discussion_languages: (list[int | LanguageType], optional): Defaults to None
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
         new_community: dict[str, Any] = {
             "name": name,
@@ -57,14 +57,14 @@ class Community:
     def edit(
         self,
         community_id: int,
-        title: Optional[str] = None,
-        description: Optional[str] = None,
-        icon: Optional[str] = None,
-        banner: Optional[str] = None,
-        nsfw: Optional[bool] = None,
-        posting_restricted_to_mods: Optional[bool] = None,
-        discussion_languages: Optional[List[Union[int, LanguageType]]] = None,
-    ) -> Optional[dict]:
+        title: str | None = None,
+        description: str | None = None,
+        icon: str | None = None,
+        banner: str | None = None,
+        nsfw: bool | None = None,
+        posting_restricted_to_mods: bool | None = None,
+        discussion_languages: list[int | LanguageType] | None = None,
+    ) -> dict | None:
         """
         Edit a community
 
@@ -75,10 +75,10 @@ class Community:
             icon (str, optional): Defaults to None
             nsfw (bool, optional): Defaults to None
             posting_restricted_to_mods (bool, optional): Defaults to None
-            discussion_languages: (List[Union[int, LanguageType]], optional): Defaults to None
+            discussion_languages: (list[int | LanguageType], optional): Defaults to None
 
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
         params: dict[str, Any] = {key: value for key, value in locals().items() if value is not None and key != "self"}
         if discussion_languages is not None:
@@ -87,16 +87,16 @@ class Community:
             ]
         return self._requestor.api(Request.PUT, "/community", json=params)
 
-    def get(self, id: Optional[int] = None, name: Optional[str] = None) -> Optional[dict]:
+    def get(self, id: int | None = None, name: str | None = None) -> dict | None:
         """
         Get a community by id or name
 
         Args:
-            id (Optional[int]): Defaults to None
-            name (Optional[str]): Defaults to None
+            id (int | None): Defaults to None
+            name (str | None): Defaults to None
 
         Returns:
-            Optional[dict]: community data if successful
+            dict | None: community data if successful
         """
         get_community: dict = {}
 
@@ -109,23 +109,23 @@ class Community:
 
     def list(  # noqa: A003
         self,
-        limit: Optional[int] = None,
-        page: Optional[int] = None,
-        sort: Optional[SortType] = None,
-        type_: Optional[ListingType] = None,
-    ) -> List[dict]:
+        limit: int | None = None,
+        page: int | None = None,
+        sort: SortType | None = None,
+        type_: ListingType | None = None,
+    ) -> list[dict]:
         """
 
         Get communities, with various filters.
 
         Args:
-            limit (Optional[int], optional): Defaults to None.
-            page (Optional[int], optional): Defaults to None.
-            sort (Optional[SortType], optional): Defaults to None.
-            type_ (Optional[ListingType], optional): Defaults to None. 
+            limit (int | None, optional): Defaults to None.
+            page (int | None, optional): Defaults to None.
+            sort (SortType | None, optional): Defaults to None.
+            type_ (ListingType | None, optional): Defaults to None. 
 
         Returns:
-            List[dict]: list of communities
+            list[dict]: list of communities
         """
 
         params: list[str, Any] = {key: value for key, value in locals().items() if value is not None and key != "self"}
@@ -133,16 +133,16 @@ class Community:
             return data["communities"]
         return []
 
-    def follow(self, id: int, follow: Optional[bool] = True):
+    def follow(self, id: int, follow: bool | None = True):
         """
 
         Subscribe to the community with supplied id.
         Args:
             id (int)
-            follow (Optional[bool], optional): Defaults to True
+            follow (bool | None, optional): Defaults to True
 
         Returns:
-            Optional[dict]: community info if successful
+            dict | None: community info if successful
 
         """
 
@@ -154,16 +154,16 @@ class Community:
             return data["community_view"]
         return None
 
-    def purge(self, id: int, reason: Optional[str] = None) -> Optional[dict]:
+    def purge(self, id: int, reason: str] = None) -> dict | None:
         """
         Admin  purge / delete a community from the database
 
         Args:
             id (int)
-            reason (Optional[str]): Defaults to None
+            reason (str | None): Defaults to None
 
         Returns:
-            Optional[dict]: purge result if successful
+            dict | None: purge result if successful
         """
 
         purge_community: dict[str, Any] = {
@@ -175,7 +175,7 @@ class Community:
 
         return self._requestor.api(Request.POST, "/admin/purge/community", json=purge_community)
         
-    def add_mod_to_community(self, added: bool, community_id: int, person_id: int) -> Optional[dict]:
+    def add_mod_to_community(self, added: bool, community_id: int, person_id: int) -> dict | None:
         """
 
         Add a mod to community
@@ -186,7 +186,7 @@ class Community:
             person_id (bool)
 
         Returns:
-            Optional[dict]: 
+            dict | None: 
         """
 
         addmodtocommunity = {
@@ -199,26 +199,26 @@ class Community:
     def ban_user(
             self, 
             ban: bool = True, 
-            expires: Optional[Union[datetime, int]] = None, 
+            expires: datetime | int | None = None, 
             person_id: int = None,
             community_id: int = None,
-            reason: Optional[str] = None, 
-            remove_data: Optional[bool] = None
-        ) -> Optional[dict]:
+            reason: str | None = None, 
+            remove_data: bool | None = None
+        ) -> dict | None:
         """
 
         Ban user from community
 
         Args:
             ban (bool): Defaults to True. False Unbans the user
-            expires (Optional[Union[datetime, int]]): Unix time of ban expiration as an integer or a datetime object. Defaults to None for permanent ban.
+            expires (datetime | int | None): Unix time of ban expiration as an integer or a datetime object. Defaults to None for permanent ban.
             person_id (int): Defaults to None
             community_id (int): Defaults to None
-            reason (Optional[str]): Defaults to None
-            remove_data (Optional[bool]): Defaults to None 
+            reason (str | None): Defaults to None
+            remove_data (bool | None): Defaults to None 
         
         Returns:
-            Optional[dict]: 
+            dict | None: 
         """
     
         banFromCommunity: dict[str, Any] = {"ban": ban, "person_id": person_id, "community_id": community_id}
@@ -238,9 +238,9 @@ class Community:
     def hide(
             self,
             community_id: int,
-            reason: Optional[str] = None,
+            reason: str | None = None,
             hidden: bool = False,
-        ) -> Optional[dict]:
+        ) -> dict | None:
             """
             Hide a communtiy from public / "All" view (Admin only)
 
@@ -250,7 +250,7 @@ class Community:
                 hidden (bool): Defaults to False
                 
             Returns:
-                Optional[dict]: 
+                dict | None: 
             """
             params: dict[str, Any] = {key: value for key, value in locals().items() if value is not None and key != "self"}
             return self._requestor.api(Request.PUT, "/community/hide", json=params)

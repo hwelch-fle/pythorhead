@@ -1,3 +1,4 @@
+import builtins
 from typing import Any, List, Literal, Optional, Union
 
 from pythorhead.requestor import Request, Requestor
@@ -10,35 +11,35 @@ class Comment:
 
     def list(  # noqa: A003
         self,
-        community_id: Optional[int] = None,
-        community_name: Optional[str] = None,
-        limit: Optional[int] = None,
-        max_depth: Optional[int] = None,
-        page: Optional[int] = None,
-        parent_id: Optional[int] = None,
-        post_id: Optional[int] = None,
-        saved_only: Optional[bool] = None,
-        sort: Optional[CommentSortType] = None,
-        type_: Optional[ListingType] = None,
-    ) -> List[dict]:
+        community_id: int | None = None,
+        community_name: str | None = None,
+        limit: int | None = None,
+        max_depth: int | None = None,
+        page: int | None = None,
+        parent_id: int | None = None,
+        post_id: int | None = None,
+        saved_only: bool | None = None,
+        sort: CommentSortType | None = None,
+        type_: ListingType | None = None,
+    ) -> builtins.list[dict]:
         """
 
         Get comments, with various filters.
 
         Args:
-            community_id (Optional[int], optional): Defaults to None.
-            community_name (Optional[str], optional): Defaults to None.
-            limit (Optional[int], optional): Defaults to None.
-            max_depth (Optional[int], optional): Defaults to None.
-            page (Optional[int], optional): Defaults to None.
-            parent_id (Optional[int], optional): Defaults to None.
-            post_id (Optional[int], optional): Defaults to None.
-            saved_only (Optional[bool], optional): Defaults to None.
-            sort (Optional[CommentSortType], optional): Defaults to None.
-            type_ (Optional[ListingType], optional): Defaults to None.
+            community_id (int | None, optional): Defaults to None.
+            community_name (str | None, optional): Defaults to None.
+            limit (int | None, optional): Defaults to None.
+            max_depth (int | None, optional): Defaults to None.
+            page (int | None, optional): Defaults to None.
+            parent_id (int | None, optional): Defaults to None.
+            post_id (int | None, optional): Defaults to None.
+            saved_only (bool | None, optional): Defaults to None.
+            sort (CommentSortType | None, optional): Defaults to None.
+            type_ (ListingType | None, optional): Defaults to None.
 
         Returns:
-            List[dict]: list of comments
+            list[dict]: list of comments
         """
         list_comment = {}
         if community_id is not None:
@@ -79,7 +80,7 @@ class Comment:
             comment_id [int].
 
         Returns:
-            List[dict]: list of comments
+            list[dict]: list of comments
         """
         list_comment = {"id": comment_id}
         if data := self._requestor.api(Request.GET, "/comment", params=list_comment):
@@ -90,22 +91,22 @@ class Comment:
         self,
         post_id: int,
         content: str,
-        form_id: Optional[str] = None,
-        parent_id: Optional[int] = None,
-        language_id: Union[int, LanguageType, None] = None,
-    ) -> Optional[dict]:
+        form_id: str | None = None,
+        parent_id: int | None = None,
+        language_id: int | LanguageType | None = None,
+    ) -> dict | None:
         """
         Create a comment.
 
         Args:
             post_id (int)
             content (str)
-            form_id (Optional[int], optional): Defaults to None.
-            parent_id (Optional[int], optional): Defaults to None.
-            language_id (Union[int, LanguageType], optional): Defaults to None.
+            form_id (int | None, optional): Defaults to None.
+            parent_id (int | None, optional): Defaults to None.
+            language_id (int | LanguageType, optional): Defaults to None.
 
         Returns:
-            Optional[dict]: created comment data if successful
+            dict | None: created comment data if successful
         """
 
         create_comment = {
@@ -131,21 +132,21 @@ class Comment:
     def edit(
         self,
         comment_id: int,
-        content: Optional[str] = None,
-        form_id: Optional[str] = None,
-        language_id: Union[int, LanguageType, None] = None,
-    ) -> Optional[dict]:
+        content: str | None = None,
+        form_id: str | None = None,
+        language_id: int | LanguageType | None = None,
+    ) -> dict | None:
         """
         Edit a comment.
 
         Args:
             comment_id (int)
-            content (Optional[str], optional): Defaults to None.
-            form_id (Optional[str], optional): Defaults to None.
-            language_id (Union[int, LanguageType], optional): Defaults to None.
+            content (str | None, optional): Defaults to None.
+            form_id (str | None, optional): Defaults to None.
+            language_id (int | LanguageType, optional): Defaults to None.
 
         Returns:
-            Optional[dict]: edited comment data if successful
+            dict | None: edited comment data if successful
         """
         edit_comment: dict[str, Any] = {
             "comment_id": comment_id,
@@ -166,7 +167,7 @@ class Comment:
             json=edit_comment,
         )
 
-    def like(self, comment_id: int, score: Literal[-1, 0, 1]) -> Optional[dict]:
+    def like(self, comment_id: int, score: Literal[-1, 0, 1]) -> dict | None:
         """
         Like / Dislike a comment.
 
@@ -175,7 +176,7 @@ class Comment:
             score (int)
 
         Returns:
-            Optional[dict]: like comment data if successful
+            dict | None: like comment data if successful
         """
         return self._requestor.api(
             Request.POST,
@@ -186,7 +187,7 @@ class Comment:
             },
         )
 
-    def delete(self, comment_id: int, deleted: bool) -> Optional[dict]:
+    def delete(self, comment_id: int, deleted: bool) -> dict | None:
         """
         Delete / Restore a comment.
 
@@ -195,7 +196,7 @@ class Comment:
             deleted (bool): deleted
 
         Returns:
-            Optional[dict]: deleted comment data if successful
+            dict | None: deleted comment data if successful
         """
         return self._requestor.api(
             Request.POST,
@@ -206,7 +207,7 @@ class Comment:
             },
         )
 
-    def distinguish(self, comment_id: int, distinguished: bool) -> Optional[dict]:
+    def distinguish(self, comment_id: int, distinguished: bool) -> dict | None:
         """
         Moderator mark / unmark as a moderator comment.
         Args:
@@ -214,7 +215,7 @@ class Comment:
             distinguished (bool)
 
         Returns:
-            Optional[dict]: distinguished comment data if successful
+            dict | None: distinguished comment data if successful
         """
 
         return self._requestor.api(
@@ -226,7 +227,7 @@ class Comment:
             },
         )
 
-    def remove(self, comment_id: int, removed: bool, reason: Optional[str] = None) -> Optional[dict]:
+    def remove(self, comment_id: int, removed: bool, reason: str | None = None) -> dict | None:
         """
         Moderator remove / restore a comment.
 
@@ -236,7 +237,7 @@ class Comment:
             reason (str, optional): Defaults to None.
 
         Returns:
-            Optional[dict]: removed comment data if successful
+            dict | None: removed comment data if successful
         """
 
         remove_comment = {
@@ -255,11 +256,11 @@ class Comment:
 
     def report_list(
             self,
-            community_id: Optional[int] = None,
-            limit: Optional[int] = None,
-            page: Optional[int] = None,
-            unresolved_only: Optional[bool] = None,
-    ) -> List[dict]:
+            community_id: int | None = None,
+            limit: int | None = None,
+            page: int | None = None,
+            unresolved_only: bool | None = None,
+    ) -> builtins.list[dict]:
         """
         Returns a list of reported posts
 
@@ -270,7 +271,7 @@ class Comment:
             unresolved_only (bool, optional): Defaults to None
         
         Return:
-            List[dict]
+            list[dict]
         """
 
         list_reports = {}
@@ -287,7 +288,7 @@ class Comment:
             return data["comment_reports"]
         return []
 
-    def resolve_report(self, report_id: int) -> Optional[dict]:
+    def resolve_report(self, report_id: int) -> dict | None:
         """
         Resolve a report
         
@@ -295,7 +296,7 @@ class Comment:
             report_id (int)
         
         Returns:
-            Optional[dict]
+            dict | None
             
         """
         return self._requestor.api( 
@@ -306,7 +307,7 @@ class Comment:
                 "resolved": True
             })
 
-    def save(self, comment_id: int, save: bool) -> Optional[dict]:
+    def save(self, comment_id: int, save: bool) -> dict | None:
         """
         Add / Remove a comment from saved.
 
@@ -315,7 +316,7 @@ class Comment:
             save (bool)
 
         Returns:
-            Optional[dict]: saved comment data if successful
+            dict | None: saved comment data if successful
 
         """
         return self._requestor.api(
@@ -327,7 +328,7 @@ class Comment:
             },
         )
 
-    def report(self, comment_id: int, reason: str) -> Optional[dict]:
+    def report(self, comment_id: int, reason: str) -> dict | None:
         """
         Report a comment.
 
@@ -336,7 +337,7 @@ class Comment:
             reason (str): reason
 
         Returns:
-            Optional[dict]: report comment data if successful
+            dict | None: report comment data if successful
         """
         return self._requestor.api(
             Request.POST,
@@ -347,7 +348,7 @@ class Comment:
             },
         )
 
-    def mark_as_read(self, comment_reply_id: int, read: bool) -> Optional[dict]:
+    def mark_as_read(self, comment_reply_id: int, read: bool) -> dict | None:
         """
 
         Mark a comment as read
@@ -357,7 +358,7 @@ class Comment:
             read (bool)
 
         Returns:
-            Optional[dict]: comment data if successful
+            dict | None: comment data if successful
         """
 
         mark_as_read_comment = {
@@ -366,16 +367,16 @@ class Comment:
         }
         return self._requestor.api(Request.POST, "/comment/mark_as_read", json=mark_as_read_comment)
 
-    def purge(self, id: int, reason: Optional[str] = None) -> Optional[dict]:
+    def purge(self, id: int, reason: str | None = None) -> dict | None:
         """
         Admin purge / delete a comment from the database
 
         Args:
             id (int)
-            reason (Optional[str]): Defaults to None
+            reason (str | None): Defaults to None
 
         Returns:
-            Optional[dict]: purge result if successful
+            dict | None: purge result if successful
         """
 
         purge_comment: dict[str, Any] = {
@@ -393,7 +394,7 @@ class Comment:
         page: int,
         limit: int = 20,
         sort: CommentSortType = None,
-    ) -> Optional[dict]:
+    ) -> dict | None:
         """
         List comment replies
         

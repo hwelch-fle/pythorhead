@@ -10,7 +10,7 @@ class Site:
 
     def get(
         self,
-    ) -> Optional[dict]:
+    ) -> dict | None:
         """
         Get site details.
 
@@ -21,48 +21,48 @@ class Site:
 
     def edit(
         self,
-        name: Optional[str] = None,
-        sidebar: Optional[str] = None,
-        description: Optional[str] = None,
-        icon: Optional[str] = None,
-        banner: Optional[str] = None,
-        enable_downvotes: Optional[bool] = None,
-        enable_nsfw: Optional[bool] = None,
-        community_creation_admin_only: Optional[bool] = None,
-        require_email_verification: Optional[bool] = None,
-        application_question: Optional[str] = None,
-        private_instance: Optional[bool] = None,
-        default_theme: Optional[str] = None,
-        default_post_listing_type: Optional[ListingType] = None,
-        legal_information: Optional[str] = None,
-        application_email_admins: Optional[bool] = None,
-        hide_modlog_mod_names: Optional[bool] = None,
-        discussion_languages: Optional[List[Union[int, LanguageType]]] = None,
-        slur_filter_regex: Optional[str] = None,
-        actor_name_max_length: Optional[int] = None,
-        rate_limit_message: Optional[int] = None,
-        rate_limit_message_per_second: Optional[int] = None,
-        rate_limit_post: Optional[int] = None,
-        rate_limit_post_per_second: Optional[int] = None,
-        rate_limit_register: Optional[int] = None,
-        rate_limit_register_per_second: Optional[int] = None,
-        rate_limit_image: Optional[int] = None,
-        rate_limit_image_per_second: Optional[int] = None,
-        rate_limit_comment: Optional[int] = None,
-        rate_limit_comment_per_second: Optional[int] = None,
-        rate_limit_search: Optional[int] = None,
-        rate_limit_search_per_second: Optional[int] = None,
-        federation_enabled: Optional[bool] = None,
-        federation_debug: Optional[bool] = None,
-        federation_worker_count: Optional[int] = None,
-        captcha_enabled: Optional[bool] = None,
-        captcha_difficulty: Optional[str] = None,
-        allowed_instances: Optional[List] = None,
-        blocked_instances: Optional[List] = None,
-        taglines: Optional[List] = None,
+        name: str | None = None,
+        sidebar: str | None = None,
+        description: str | None = None,
+        icon: str | None = None,
+        banner: str | None = None,
+        enable_downvotes: bool | None = None,
+        enable_nsfw: bool | None = None,
+        community_creation_admin_only: bool | None = None,
+        require_email_verification: bool | None = None,
+        application_question: str | None = None,
+        private_instance: bool | None = None,
+        default_theme: str | None = None,
+        default_post_listing_type: ListingType | None = None,
+        legal_information: str | None = None,
+        application_email_admins: bool | None = None,
+        hide_modlog_mod_names: bool | None = None,
+        discussion_languages: list[int | LanguageType] | None = None,
+        slur_filter_regex: str | None = None,
+        actor_name_max_length: int | None = None,
+        rate_limit_message: int | None = None,
+        rate_limit_message_per_second: int | None = None,
+        rate_limit_post: int | None = None,
+        rate_limit_post_per_second: int | None = None,
+        rate_limit_register: int | None = None,
+        rate_limit_register_per_second: int | None = None,
+        rate_limit_image: int | None = None,
+        rate_limit_image_per_second: int | None = None,
+        rate_limit_comment: int | None = None,
+        rate_limit_comment_per_second: int | None = None,
+        rate_limit_search: int | None = None,
+        rate_limit_search_per_second: int | None = None,
+        federation_enabled: bool | None = None,
+        federation_debug: bool | None = None,
+        federation_worker_count: int | None = None,
+        captcha_enabled: bool | None = None,
+        captcha_difficulty: str | None = None,
+        allowed_instances: List | None = None,
+        blocked_instances: List | None = None,
+        taglines: List | None = None,
         registration_mode=None,
-        reports_email_admins: Optional[bool] = None,
-    ) -> Optional[dict]:
+        reports_email_admins: bool | None = None,
+    ) -> dict | None:
         """
 
         Edit site details
@@ -84,7 +84,7 @@ class Site:
             legal_information (str, optional): Defaults to None.
             application_email_admins (bool, optional): Defaults to None.
             hide_modlog_mod_names (bool, optional): Defaults to None.
-            discussion_languages: (List[Union[int, LanguageType]], optional): Defaults to None
+            discussion_languages: (list[int | LanguageType], optional): Defaults to None
             slur_filter_regex (str, optional): Defaults to None.
             actor_name_max_length (int, optional): Defaults to None.
             rate_limit_message (int, optional): Defaults to None.
@@ -110,7 +110,7 @@ class Site:
             registration_mode Defaults to None.
             reports_email_admins (bool, optional): Defaults to None.
         Returns:
-            Optional[dict]: post data if successful
+            dict | None: post data if successful
         """
         if discussion_languages:
             discussion_languages = [l.value for l in discussion_languages if isinstance(l, LanguageType)]

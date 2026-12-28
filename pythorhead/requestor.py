@@ -25,12 +25,12 @@ REQUEST_MAP = {
 
 
 class Requestor:
-    _nodeinfo: Optional[dict] = None
-    domain: Optional[str] = None
-    raise_exceptions: Optional[bool] = False
-    request_timeout: Optional[int] = 3
-    logged_in_username: Optional[str] = None
-    current_password: Optional[str] = None
+    _nodeinfo: dict | None = None
+    domain: str | None = None
+    raise_exceptions: bool | None = False
+    request_timeout: int | None = 3
+    logged_in_username: str | None = None
+    current_password: str | None = None
 
     def __init__(self, raise_exceptions = False, request_timeout = 3):
         self._auth = Authentication()
@@ -71,7 +71,7 @@ class Requestor:
             return
         logger.info(f"Connected succesfully to Lemmy v{self.nodeinfo['software']['version']} instance {self.domain}")
 
-    def api(self, method: Request, endpoint: str, **kwargs) -> Optional[dict]:
+    def api(self, method: Request, endpoint: str, **kwargs) -> dict | None:
         logger.info(f"Requesting API {method} {endpoint}")
         headers = {
             "Sec-Fetch-Dest": "document",
@@ -106,7 +106,7 @@ class Requestor:
 
         return r.json()
 
-    def image(self, method: Request, **kwargs) -> Optional[dict]:
+    def image(self, method: Request, **kwargs) -> dict | None:
         logger.info(f"Requesting image {method}")
         cookies = {}
         if self._auth.token:
@@ -120,7 +120,7 @@ class Requestor:
                 raise Exception(f"Error encountered while {method}: {r.text}")
         return r.json()
 
-    def image_del(self, method: Request, image_delete_url:str, **kwargs) -> Optional[dict]:
+    def image_del(self, method: Request, image_delete_url:str, **kwargs) -> dict | None:
         logger.info(f"Deleting image {method}")
         cookies = {}
         if self._auth.token:
@@ -134,12 +134,12 @@ class Requestor:
                 raise Exception(f"Error encountered while {method}: {r.text}")
         return r
 
-    def log_in(self, username_or_email: str, password: str, totp: Optional[str] = None) -> bool:
+    def log_in(self, username_or_email: str, password: str, totp: str | None = None) -> bool:
         self.logged_in_username = username_or_email
         self.current_password = password
         return self._log_in(totp)
 
-    def _log_in(self, totp: Optional[str] = None) -> bool:
+    def _log_in(self, totp: str | None = None) -> bool:
         payload = {
             "username_or_email": self.logged_in_username,
             "password": self.current_password,

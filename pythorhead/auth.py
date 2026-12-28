@@ -2,8 +2,8 @@ from typing import Optional
 
 
 class Authentication:
-    token: Optional[str] = None
-    api_url: Optional[str] = None
+    token: str | None = None
+    api_url: str | None = None
 
     def set_token(self, token: str) -> None:
         self.token = token

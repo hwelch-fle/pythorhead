@@ -66,13 +66,13 @@ class Lemmy:
     def instance_version(self):
         return self._requestor.get_instance_version()
     
-    def log_in(self, username_or_email: str, password: str, totp: Optional[str] = None) -> bool:
+    def log_in(self, username_or_email: str, password: str, totp: str | None = None) -> bool:
         return self._requestor.log_in(username_or_email, password, totp)
 
     def relog_in(self) -> bool:
         return self._requestor._log_in()
 
-    def discover_community(self, community_name: str, search=SearchOption.Retry) -> Optional[int]:
+    def discover_community(self, community_name: str, search=SearchOption.Retry) -> int | None:
         if community_name in self._known_communities:
             return self._known_communities[community_name]
 
@@ -103,32 +103,32 @@ class Lemmy:
     def search(
         self,
         q: str,
-        community_id: Optional[int] = None,
-        community_name: Optional[str] = None,
-        creator_id: Optional[int] = None,
-        page: Optional[int] = None,
-        limit: Optional[int] = None,
-        listing_type: Optional[ListingType] = None,
-        sort: Optional[SortType] = None,
-        type_: Optional[SearchType] = None,
-    ) -> Optional[dict]:
+        community_id: int | None = None,
+        community_name: str | None = None,
+        creator_id: int | None = None,
+        page: int | None = None,
+        limit: int | None = None,
+        listing_type: ListingType | None = None,
+        sort: SortType | None = None,
+        type_: SearchType | None = None,
+    ) -> dict | None:
         """
 
         Search on lemmy
 
         Args:
             q (str)
-            community_id (Optional[int]): Defaults to None.
-            community_name (Optional[str]): Defaults to None.
-            creator_id (Optional[int]): Defaults to None.
-            page (Optional[int]): Defaults to None.
-            limit (Optional[int]): Defaults to None.
-            listing_type (Optional[ListingType]): Defaults to None.
-            sort (Optional[SortType]): Defaults to None.
-            type_ (Optional[SearchType]): Defaults to None.
+            community_id (int | None): Defaults to None.
+            community_name (str | None): Defaults to None.
+            creator_id (int | None): Defaults to None.
+            page (int | None): Defaults to None.
+            limit (int | None): Defaults to None.
+            listing_type (ListingType | None): Defaults to None.
+            sort (SortType | None): Defaults to None.
+            type_ (SearchType | None): Defaults to None.
 
         Returns:
-            Optional[dict]: search result
+            dict | None: search result
         """
         if listing_type is not None:
             listing_type = listing_type.value
@@ -142,7 +142,7 @@ class Lemmy:
     def resolve_object(
         self,
         q: str,
-    ) -> Optional[dict]:
+    ) -> dict | None:
         """
 
         Resolve a remove URL to the local URL
@@ -151,7 +151,7 @@ class Lemmy:
             q (str)
 
         Returns:
-            Optional[dict]: search result
+            dict | None: search result
         """
         params: dict[str, Any] = {key: value for key, value in locals().items() if value is not None and key != "self"}
         return self._requestor.api(Request.GET, "/resolve_object", params=params)

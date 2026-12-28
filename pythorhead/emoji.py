@@ -10,7 +10,7 @@ class Emoji:
 
     def get(
         self,
-    ) -> Optional[dict]:
+    ) -> dict | None:
         """
         Get a list of all defined custom emoji
 

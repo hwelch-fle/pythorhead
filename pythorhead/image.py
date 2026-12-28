@@ -17,7 +17,7 @@ class Image:
             image (str, PIL.Image): Image ins str or PIL format
 
         Returns:
-            Optional[dict]: pictrs upload data, if successful
+            dict | None: pictrs upload data, if successful
         """
         data = None
         if isinstance(image, str):            

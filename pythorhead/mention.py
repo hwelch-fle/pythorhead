@@ -10,10 +10,10 @@ class Mention:
     def list(
         self,
         unread_only: bool,
-        sort: Optional[SortType] = None,
-        page: Optional[int] = None,
-        limit: Optional[int] = None,
-    ) -> Optional[dict]:
+        sort: SortType | None = None,
+        page: int | None = None,
+        limit: int | None = None,
+    ) -> dict | None:
         """
         List all user mentions
 
@@ -32,7 +32,7 @@ class Mention:
         ).items() if value is not None and key != "self"}
         return self._requestor.api(Request.GET, "/user/mention", params=params)
 
-    def mark_as_read(self, person_mention_id: int, read: bool) -> Optional[dict]:
+    def mark_as_read(self, person_mention_id: int, read: bool) -> dict | None:
         """
 
         Mark a mention as read
@@ -42,7 +42,7 @@ class Mention:
             read (bool)
 
         Returns:
-            Optional[dict]: comment data if successful
+            dict | None: comment data if successful
         """
 
         mark_as_read_mention = {

@@ -7,17 +7,17 @@ class Admin:
 
     def list_applications(
         self,
-        limit: Optional[int] = None,
-        page: Optional[int] = None,
-        unread_only: Optional[str] = None,
-    ) -> Optional[dict]:
+        limit: int | None = None,
+        page: int | None = None,
+        unread_only: str | None = None,
+    ) -> dict | None:
         """
         Pull applications from site. Note user must be admin.
 
         Args:
-            limit (Optional[int], optional): Defaults to None.
-            page (Optional[int], optional): Defaults to None.
-            undread_only (Optional[str], optional): Must be "true" or "false". Defaults to false
+            limit (int | None, optional): Defaults to None.
+            page (int | None, optional): Defaults to None.
+            undread_only (str | None, optional): Must be "true" or "false". Defaults to false
         Returns:
             dict: list applications
         """
@@ -27,18 +27,18 @@ class Admin:
     def process_application(
         self,
         application_id: int,
-        approve: Optional[bool] = True,
-        deny_reason: Optional[str] = None
-    ) -> Optional[dict]:
+        approve: bool | None = True,
+        deny_reason: str | None = None
+    ) -> dict | None:
         """
         Accept or deny a specific user application. Note user must be admin.
 
         Args:
             application_id (int): The application application_id.
-            approve (Optional[bool], optional): Defaults to True.
-            deny_reason (Optional[str]): Defaults to None.
+            approve (bool | None, optional): Defaults to True.
+            deny_reason (str | None): Defaults to None.
         Returns:
-            Optional[dict]: application data if successful
+            dict | None: application data if successful
         """
 
         process_application = {

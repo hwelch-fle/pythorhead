@@ -1,4 +1,4 @@
-from typing import Any, List, Literal, Optional, Union
+from typing import Any
 from datetime import datetime
 from pythorhead.requestor import Request, Requestor
 from pythorhead.types import SortType, ListingType, LanguageType
@@ -9,27 +9,27 @@ class User:
 
     def get(
         self,
-        person_id: Optional[str] = None,
-        username: Optional[str] = None,
-        sort: Optional[SortType] = None,
-        page: Optional[int] = None,
-        limit: Optional[int] = None,
-        community_id: Optional[int] = None,
-        saved_only: Optional[bool] = None,
+        person_id: str | None = None,
+        username: str | None = None,
+        sort: SortType | None = None,
+        page: int | None = None,
+        limit: int | None = None,
+        community_id: int | None = None,
+        saved_only: bool | None = None,
         return_user_object = False,
     ) -> dict | None:
         """
         Get user details with various filters.
 
         Args:
-            person_id (Optional[str], optional): Defaults to None.
-            username (Optional[str], optional): Defaults to None.
-            sort (Optional[CommentSortType], optional): Defaults to None.
-            page (Optional[int], optional): Defaults to None.
-            limit (Optional[int], optional): Defaults to None.
-            community_id (Optional[int], optional): Defaults to None.
-            saved_only (Optional[bool], optional): Defaults to None.
-            return_user_object: (Optional[bool], optional): If true, returns a LemmyUser object, instead of the raw dict
+            person_id (str | None, optional): Defaults to None.
+            username (str | None, optional): Defaults to None.
+            sort (CommentSortType | None, optional): Defaults to None.
+            page (int | None, optional): Defaults to None.
+            limit (int | None, optional): Defaults to None.
+            community_id (int | None, optional): Defaults to None.
+            saved_only (bool | None, optional): Defaults to None.
+            return_user_object: (bool | None, optional): If true, returns a LemmyUser object, instead of the raw dict
         Returns:
             dict: user view
         """
@@ -41,17 +41,17 @@ class User:
     def purge(
             self, 
             id: int,  # FIXME: why is this different? It should be person_id
-            reason: Optional[str] = None
-        ) -> Optional[dict]:
+            reason: str | None = None
+        ) -> dict | None:
         """
         Admin purge / delete a person from the database
 
         Args:
             id (int)
-            reason (Optional[str]): Defaults to None
+            reason (str | None): Defaults to None
 
         Returns:
-            Optional[dict]: purge result if successful
+            dict | None: purge result if successful
         """
 
         user_purge: dict[str, Any] = {"person_id": id}
@@ -64,20 +64,20 @@ class User:
     def ban(
             self, 
             ban: bool = True, 
-            expires: Optional[Union[datetime, int]] = None, 
+            expires: datetime | int | None = None, 
             person_id: int = None,
-            reason: Optional[str] = None, 
-            remove_data: Optional[bool] = None
-        ) -> Optional[dict]:
+            reason: str | None = None, 
+            remove_data: bool | None = None
+        ) -> dict | None:
         """
         Admin/Mod ban person from instance
 
         Args:
             ban (bool): Defaults to True. False Unbans the user
-            expires (Optional[Union[datetime, int]]): Unix time of ban expiration as an integer or a datetime object. Defaults to None for permanent ban.
+            expires (datetime | int | None): Unix time of ban expiration as an integer or a datetime object. Defaults to None for permanent ban.
             person_id (int): Defaults to None
-            reason (Optional[str]): Defaults to None
-            remove_data (Optional[bool]): Defaults to None 
+            reason (str | None): Defaults to None
+            remove_data (bool | None): Defaults to None 
         
         """
         user_ban: dict[str, Any] = {"ban": ban, "person_id": person_id}
@@ -96,34 +96,34 @@ class User:
     
     def save_user_settings(
         self,
-        show_nsfw: Optional[bool] = None,
-        blur_nsfw: Optional[bool] = None,
-        auto_expand: Optional[bool] = None,
-        show_scores: Optional[bool] = None,
-        theme: Optional[str] = None,
-        default_sort_type: Optional[SortType] = None,
-        default_listing_type: Optional[ListingType] = None,
-        interface_language: Optional[str] = None,
-        avatar: Optional[str] = None,
-        banner: Optional[str] = None,
-        display_name: Optional[str] = None,
-        email: Optional[str] = None,
-        bio: Optional[str] = None,
-        matrix_user_id: Optional[str] = None,
-        show_avatars: Optional[bool] = None,
-        send_notifications_to_email: Optional[bool] = None,
-        bot_account: Optional[bool] = None,
-        show_bot_accounts: Optional[bool] = None,
-        show_read_posts: Optional[bool] = None,
-        discussion_languages: Union[int, LanguageType, None] = None,
-        open_links_in_new_tab: Optional[bool] = None,
-        infinite_scroll_enabled: Optional[bool] = None,
-        post_listing_mode: Optional[str] = None,
-        enable_keyboard_navigation: Optional[bool] = None,
-        enable_animated_images: Optional[bool] = None,
-        collapse_bot_comments: Optional[bool] = None,
+        show_nsfw: bool | None = None,
+        blur_nsfw: bool | None = None,
+        auto_expand: bool | None = None,
+        show_scores: bool | None = None,
+        theme: str | None = None,
+        default_sort_type: SortType | None = None,
+        default_listing_type: ListingType | None = None,
+        interface_language: str | None = None,
+        avatar: str | None = None,
+        banner: str | None = None,
+        display_name: str | None = None,
+        email: str | None = None,
+        bio: str | None = None,
+        matrix_user_id: str | None = None,
+        show_avatars: bool | None = None,
+        send_notifications_to_email: bool | None = None,
+        bot_account: bool | None = None,
+        show_bot_accounts: bool | None = None,
+        show_read_posts: bool | None = None,
+        discussion_languages: int | LanguageType | None = None,
+        open_links_in_new_tab: bool | None = None,
+        infinite_scroll_enabled: bool | None = None,
+        post_listing_mode: str | None = None,
+        enable_keyboard_navigation: bool | None = None,
+        enable_animated_images: bool | None = None,
+        collapse_bot_comments: bool | None = None,
 
-    ) -> Optional[dict]:
+    ) -> dict | None:
         """
         Get user details with various filters.
 
