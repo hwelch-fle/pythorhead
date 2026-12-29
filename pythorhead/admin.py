@@ -1,7 +1,7 @@
 from typing import Any
 
 from pythorhead.requestor import Request, Requestor
-
+from pythorhead.types.api.site import Application
 
 class Admin:
     def __init__(self, _requestor: Requestor):
@@ -12,7 +12,7 @@ class Admin:
         limit: int | None = None,
         page: int | None = None,
         unread_only: str | None = None,
-    ) -> dict | None:
+    ) -> Application | None:
         """
         Pull applications from site. Note user must be admin.
 
@@ -23,15 +23,22 @@ class Admin:
         Returns:
             dict: list applications
         """
-        params: dict[str, Any] = {key: value for key, value in locals().items() if value is not None and key != "self"}
-        return self._requestor.api(Request.GET, "/admin/registration_application/list", params=params)
+        params: dict[str, Any] = {
+            key: value for key, value in locals().items()
+            if value is not None
+            and key != "self"
+        }
+        return self._requestor.api(
+            Request.GET, "/admin/registration_application/list",
+            params=params,
+        )
 
     def process_application(
         self,
         application_id: int,
         approve: bool | None = True,
         deny_reason: str | None = None,
-    ) -> dict | None:
+    ) -> Application | None:
         """
         Accept or deny a specific user application. Note user must be admin.
 

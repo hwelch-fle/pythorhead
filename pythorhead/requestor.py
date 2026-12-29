@@ -1,11 +1,14 @@
 import logging
+from collections.abc import Callable
 from enum import Enum
+from typing import Any
 
 import requests
 import semver
 
 from pythorhead import get_version
 from pythorhead.auth import Authentication
+from pythorhead.types.api.site import Image, NodeInfo
 
 logger = logging.getLogger(__name__)
 
@@ -16,29 +19,43 @@ class Request(Enum):
     POST = "POST"
 
 
-REQUEST_MAP = {
+REQUEST_MAP: dict[Request, Callable[..., requests.Response]] = {
     Request.GET: requests.get,
     Request.PUT: requests.put,
     Request.POST: requests.post,
 }
 
 
+EmptyDict = dict[str, Any]
+
+
 class Requestor:
-    _nodeinfo: dict | None = None
+    _nodeinfo: NodeInfo | None = None
     domain: str | None = None
     raise_exceptions: bool | None = False
     request_timeout: int | None = 3
     logged_in_username: str | None = None
     current_password: str | None = None
 
-    def __init__(self, raise_exceptions=False, request_timeout=3):
+    def __init__(self, raise_exceptions: bool = False, request_timeout: int = 3):
         self._auth = Authentication()
         self.set_api_base_url = self._auth.set_api_base_url
         self.raise_exceptions = raise_exceptions
         self.request_timeout = request_timeout
 
+    def _is_ok(self, r: requests.Response) -> bool:
+        if r.ok:
+            return True
+
+        endpoint_message = f' on endpoint {r.request.url}'
+        error = f"Error encountered while {r.request.method}{endpoint_message}: {r.text}"
+        if not self.raise_exceptions:
+            logger.error(error)
+            return False
+        raise Exception(error)
+
     @property
-    def nodeinfo(self) -> dict:
+    def nodeinfo(self) -> NodeInfo | EmptyDict:
         if self._nodeinfo:
             return self._nodeinfo
         try:
@@ -50,8 +67,12 @@ class Requestor:
                 "Sec-GPC": "1",
                 "User-Agent": f"pythorhead/{get_version()}",
             }
-            self._nodeinfo = requests.get(f"{self.domain}/nodeinfo/2.0.json", headers=headers, timeout=2).json()
-            return self._nodeinfo
+            self._nodeinfo = requests.get(
+                f"{self.domain}/nodeinfo/2.0.json",
+                headers=headers,
+                timeout=self.request_timeout,
+            ).json()
+            return self._nodeinfo or {}
         except Exception as err:
             if not self.raise_exceptions:
                 logger.error(f"Problem encountered retrieving Lemmy nodeinfo: {err}")
@@ -70,7 +91,7 @@ class Requestor:
             return
         logger.info(f"Connected succesfully to Lemmy v{self.nodeinfo['software']['version']} instance {self.domain}")
 
-    def api(self, method: Request, endpoint: str, **kwargs) -> dict | None:
+    def api(self, method: Request, endpoint: str, **kwargs: Any) -> Any | None:
         logger.info(f"Requesting API {method} {endpoint}")
         headers = {
             "Sec-Fetch-Dest": "document",
@@ -89,49 +110,40 @@ class Requestor:
                     data["auth"] = self._auth.token
             else:
                 headers["Authorization"] = f"Bearer {self._auth.token}"
-        try:
-            r = REQUEST_MAP[method](f"{self._auth.api_url}{endpoint}", headers=headers, timeout=self.request_timeout, **kwargs)
-        except Exception as err:
-            if not self.raise_exceptions:
-                logger.error(f"Error encountered while {method} on endpoint {endpoint}: {err}")
-                return
-            raise err
-        if not r.ok:
-            if not self.raise_exceptions:
-                logger.error(f"Error encountered while {method} on endpoint {endpoint}: {r.text}")
-                return
-            else:
-                raise Exception(f"Error encountered while {method} on endpoint {endpoint}: {r.text}")
+        r = REQUEST_MAP[method](
+            f"{self._auth.api_url}{endpoint}",
+            headers=headers,
+            timeout=self.request_timeout,
+            **kwargs,
+        )
 
-        return r.json()
+        return r.json() if self._is_ok(r) else None
 
-    def image(self, method: Request, **kwargs) -> dict | None:
+    def image(self, method: Request, **kwargs: Any) -> Image | None:
         logger.info(f"Requesting image {method}")
         cookies = {}
         if self._auth.token:
             cookies["jwt"] = self._auth.token
-        r = REQUEST_MAP[method](self._auth.image_url, cookies=cookies, timeout=self.request_timeout, **kwargs)
-        if not r.ok:
-            if not self.raise_exceptions:
-                logger.error(f"Error encountered while {method}: {r.text}")
-                return
-            else:
-                raise Exception(f"Error encountered while {method}: {r.text}")
-        return r.json()
+        r = REQUEST_MAP[method](
+            self._auth.image_url,
+            cookies=cookies,
+            timeout=self.request_timeout,
+            **kwargs,
+        )
+        return r.json() if self._is_ok(r) else None
 
-    def image_del(self, method: Request, image_delete_url: str, **kwargs) -> dict | None:
+    def image_del(self, method: Request, image_delete_url: str, **kwargs: Any) -> Image | None:
         logger.info(f"Deleting image {method}")
         cookies = {}
         if self._auth.token:
             cookies["jwt"] = self._auth.token
-        r = REQUEST_MAP[method](image_delete_url, cookies=cookies, timeout=self.request_timeout, **kwargs)
-        if not r.ok:
-            if not self.raise_exceptions:
-                logger.error(f"Error encountered while {method}: {r.text}")
-                return
-            else:
-                raise Exception(f"Error encountered while {method}: {r.text}")
-        return r
+        r = REQUEST_MAP[method](
+            image_delete_url,
+            cookies=cookies,
+            timeout=self.request_timeout,
+            **kwargs,
+        )
+        return r.json() if self._is_ok(r) else None
 
     def log_in(self, username_or_email: str, password: str, totp: str | None = None) -> bool:
         self.logged_in_username = username_or_email
